@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Skylence\FilamentSystemConfiguration\Config;
 
 use Closure;
+use Filament\Support\Enums\IconSize;
+use Filament\Support\Icons\Heroicon;
 
 class ConfigSection
 {
@@ -33,9 +35,11 @@ class ConfigSection
         return $this;
     }
 
-    public function icon(string $icon): static
+    public function icon(string|Heroicon $icon): static
     {
-        $this->icon = $icon;
+        $this->icon = $icon instanceof Heroicon
+            ? $icon->getIconForSize(IconSize::Medium)
+            : $icon;
 
         return $this;
     }

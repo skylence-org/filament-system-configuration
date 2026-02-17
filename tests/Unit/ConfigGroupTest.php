@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Filament\Support\Icons\Heroicon;
 use Skylence\FilamentSystemConfiguration\Config\ConfigField;
 use Skylence\FilamentSystemConfiguration\Config\ConfigGroup;
 
@@ -31,6 +32,12 @@ it('generates label from key when not set', function (): void {
 
 it('can set and get icon', function (): void {
     $group = ConfigGroup::make('group')->icon('heroicon-o-cog');
+
+    expect($group->getIcon())->toBe('heroicon-o-cog');
+});
+
+it('can set icon with Heroicon enum', function (): void {
+    $group = ConfigGroup::make('group')->icon(Heroicon::OutlinedCog);
 
     expect($group->getIcon())->toBe('heroicon-o-cog');
 });

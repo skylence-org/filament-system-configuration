@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Filament\Support\Icons\Heroicon;
 use Skylence\FilamentSystemConfiguration\Config\ConfigField;
 use Skylence\FilamentSystemConfiguration\Config\ConfigGroup;
 use Skylence\FilamentSystemConfiguration\Config\ConfigSection;
@@ -32,6 +33,12 @@ it('generates label from key when not set', function (): void {
 
 it('can set and get icon', function (): void {
     $section = ConfigSection::make('section')->icon('heroicon-o-cog');
+
+    expect($section->getIcon())->toBe('heroicon-o-cog');
+});
+
+it('can set icon with Heroicon enum', function (): void {
+    $section = ConfigSection::make('section')->icon(Heroicon::OutlinedCog);
 
     expect($section->getIcon())->toBe('heroicon-o-cog');
 });
