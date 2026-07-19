@@ -302,6 +302,18 @@ it('defaults to not used in code', function (): void {
     expect($field->isUsedInCode())->toBeFalse();
 });
 
+it('can set prune candidate flag', function (): void {
+    $field = ConfigField::make('field')->pruneCandidate();
+
+    expect($field->isPruneCandidate())->toBeTrue();
+});
+
+it('defaults to not a prune candidate', function (): void {
+    $field = ConfigField::make('field');
+
+    expect($field->isPruneCandidate())->toBeFalse();
+});
+
 it('supports fluent interface', function (): void {
     $field = ConfigField::make('my_field')
         ->label('My Field')
@@ -353,5 +365,17 @@ it('can convert to array', function (): void {
         ->and($array['required'])->toBeTrue()
         ->and($array['sort'])->toBe(2)
         ->and($array['encrypted'])->toBeTrue()
-        ->and($array['usedInCode'])->toBeTrue();
+        ->and($array['usedInCode'])->toBeTrue()
+        ->and($array['pruneCandidate'])->toBeFalse();
+});
+
+it('includes pruneCandidate in toArray when set', function (): void {
+    $field = ConfigField::make('dead_field')
+        ->label('Dead Field')
+        ->pruneCandidate();
+
+    $array = $field->toArray();
+
+    expect($array['pruneCandidate'])->toBeTrue()
+        ->and($array['usedInCode'])->toBeFalse();
 });

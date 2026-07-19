@@ -39,6 +39,8 @@ class ConfigField
 
     protected bool $usedInCode = false;
 
+    protected bool $pruneCandidate = false;
+
     public static function make(string $key): static
     {
         return new static($key);
@@ -234,6 +236,13 @@ class ConfigField
         return $this;
     }
 
+    public function pruneCandidate(bool $prune = true): static
+    {
+        $this->pruneCandidate = $prune;
+
+        return $this;
+    }
+
     public function getKey(): string
     {
         return $this->key;
@@ -324,6 +333,11 @@ class ConfigField
         return $this->usedInCode;
     }
 
+    public function isPruneCandidate(): bool
+    {
+        return $this->pruneCandidate;
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -343,6 +357,7 @@ class ConfigField
             'encrypted' => $this->isEncrypted(),
             'hasSystemValueOption' => $this->hasSystemValueOption(),
             'usedInCode' => $this->isUsedInCode(),
+            'pruneCandidate' => $this->isPruneCandidate(),
         ];
     }
 }
