@@ -52,7 +52,7 @@ jobs:
         id: skylence-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ secrets.CI_APP_ID }}
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
           owner: skylence-org
           repositories: filament-context-sidebar
@@ -103,7 +103,7 @@ jobs:
         id: skylence-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ secrets.CI_APP_ID }}
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
           owner: skylence-org
           repositories: filament-context-sidebar
@@ -154,7 +154,7 @@ jobs:
         id: skylence-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ secrets.CI_APP_ID }}
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
           owner: skylence-org
           repositories: filament-context-sidebar
