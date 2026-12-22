@@ -48,8 +48,20 @@ jobs:
           "$shim/php" -v
 
 
+      - name: Mint skylence-org token (skylence-ci App)
+        id: skylence-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: skylence-org
+          repositories: filament-context-sidebar
+          permission-contents: read
+
       - name: Install dependencies
         run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ steps.skylence-token.outputs.token }}"}}'
 
       - name: Execute tests
         run: vendor/bin/pest
@@ -87,8 +99,20 @@ jobs:
           echo "$shim" >> "$GITHUB_PATH"       # php (added last, so it wins)
           "$shim/php" -v
 
+      - name: Mint skylence-org token (skylence-ci App)
+        id: skylence-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: skylence-org
+          repositories: filament-context-sidebar
+          permission-contents: read
+
       - name: Install dependencies
         run: composer update --prefer-stable --prefer-dist --no-interaction
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ steps.skylence-token.outputs.token }}"}}'
 
       - name: Run PHPStan
         run: vendor/bin/phpstan analyse
@@ -126,8 +150,20 @@ jobs:
           echo "$shim" >> "$GITHUB_PATH"       # php (added last, so it wins)
           "$shim/php" -v
 
+      - name: Mint skylence-org token (skylence-ci App)
+        id: skylence-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liqCVUSeQaQeygV4 # skylence-ci, not a secret
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: skylence-org
+          repositories: filament-context-sidebar
+          permission-contents: read
+
       - name: Install dependencies
         run: composer update --prefer-stable --prefer-dist --no-interaction
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ steps.skylence-token.outputs.token }}"}}'
 
       - name: Run Pint
         run: vendor/bin/pint --test
