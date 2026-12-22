@@ -25,6 +25,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Support\HtmlString;
 use Livewire\Attributes\Url;
 use Skylence\FilamentContextSidebar\Concerns\HasContextSidebar;
@@ -52,7 +53,7 @@ class SystemConfiguration extends Page implements HasForms
             return true;
         }
 
-        /** @var \Illuminate\Foundation\Auth\User|null $user */
+        /** @var User|null $user */
         $user = auth()->user();
 
         return $user?->can($permission) ?? false;
@@ -354,7 +355,7 @@ class SystemConfiguration extends Page implements HasForms
         $permission = config('filament-system-configuration.permissions.update', 'update_system_configuration');
 
         if ($permission !== false) {
-            /** @var \Illuminate\Foundation\Auth\User|null $user */
+            /** @var User|null $user */
             $user = auth()->user();
             abort_unless((bool) $user?->can($permission), 403);
         }
@@ -424,7 +425,7 @@ class SystemConfiguration extends Page implements HasForms
                         return true;
                     }
 
-                    /** @var \Illuminate\Foundation\Auth\User|null $user */
+                    /** @var User|null $user */
                     $user = auth()->user();
 
                     return (bool) ($user?->can($permission) ?? false);
